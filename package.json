@@ -1,21 +1,19 @@
 {
   "name": "taskpay-bot",
   "version": "1.0.0",
-  "description": "Bot Telegram TaskPay",
+  "description": "TaskPay Telegram Bot",
   "main": "index.js",
+  "type": "module",
   "scripts": {
-    "start": "node index.js",
-    "dev": "nodemon index.js"
+    "start": "node index.js"
   },
   "dependencies": {
-    "telegraf": "^4.16.3",
-    "firebase-admin": "^12.2.0",
-    "dotenv": "^16.4.5",
-    "uuid": "^9.0.1",
-    "sharp": "^0.33.2",
-    "axios": "^1.7.2"
+    "firebase": "^10.7.1",
+    "node-telegram-bot-api": "^0.64.0",
+    "sharp": "^0.33.1",
+    "node-fetch": "^3.3.2"
   },
-  "devDependencies": {
-    "nodemon": "^3.0.3"
+  "engines": {
+    "node": ">=18.0.0"
   }
 }
