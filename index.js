@@ -2,19 +2,24 @@ import TelegramBot from 'node-telegram-bot-api';
 import { initializeApp } from "firebase/app";
 import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, query, where, getDocs, increment } from "firebase/firestore";
 import sharp from 'sharp';
-import http from 'http'; // Ilaina amin'ny Keep-Alive
+import http from 'http';
 
-// --- 1. KEEP-ALIVE SYSTEM (Mba tsy hatory ny Bot ao amin'ny Replit) ---
+// --- 1. SERVER KEEP-ALIVE (Manokana ho an'ny Render) ---
+// Ity no ampahany nanamboarana ilay olana "Exited with status 1"
+// Render dia manome Port dynamika, ka tsy maintsy raisina ilay izy.
 const server = http.createServer((req, res) => {
-  res.writeHead(200);
-  res.end('TaskPay Bot is running!');
+    res.writeHead(200);
+    res.end('TaskPay Bot is running live!');
 });
-server.listen(8080, () => {
-  console.log('Keep-alive server listening on port 8080');
+
+const port = process.env.PORT || 8080;
+server.listen(port, '0.0.0.0', () => {
+    console.log(`Server is running on port ${port}`);
 });
+
 
 // --- 2. CONFIGURATION ---
-// ⚠️ TANDREMO: Token Test ihany ity. Ovay haingana rehefa vita ny test.
+// Token Test (Aza adino soloina ity rehefa tena mamoaka ny bot)
 const token = '8214996499:AAF3I_lmoKTF6044JAuUnK70FO9rksHyhTw';
 
 const firebaseConfig = {
@@ -67,7 +72,6 @@ bot.onText(/\/start(?: (.+))?/, async (msg, match) => {
 
         if (!userSnap.exists()) {
             let referrerId = null;
-            // Hamarino fa tsy manasa ny tenany ilay olona
             if (referralCode && referralCode !== userId) {
                 referrerId = referralCode;
             }
